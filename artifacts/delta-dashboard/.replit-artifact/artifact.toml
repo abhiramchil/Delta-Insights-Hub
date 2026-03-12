@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Delta Dashboard"
+version = "1.0.0"
+id = "artifacts/delta-dashboard"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+localPort = 22921
+name = "web"
+paths = ["/"]
+
+[services.development]
+run = "pnpm --filter @workspace/delta-dashboard run dev"
+
+[services.env]
+PORT = "22921"
+BASE_PATH = "/"
+
+[services.production]
+build = ["pnpm", "--filter", "@workspace/delta-dashboard", "run", "build"]
+publicDir = "artifacts/delta-dashboard/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
