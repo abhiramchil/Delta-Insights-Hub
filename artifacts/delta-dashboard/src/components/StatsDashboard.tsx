@@ -1,12 +1,15 @@
 import React, { useMemo } from 'react';
+import { useTheme } from '@/context/ThemeContext';
 import { TEAMS } from '@/lib/data';
 import { Activity, Server, ShieldCheck, Zap } from 'lucide-react';
 import { 
   BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell,
-  PieChart, Pie, Legend
+  PieChart, Pie
 } from 'recharts';
 
 export function StatsDashboard() {
+  const { theme } = useTheme();
+
   const stats = useMemo(() => {
     let totalApis = 0;
     let totalRequests = 0;
@@ -37,9 +40,9 @@ export function StatsDashboard() {
     });
 
     const statusData = [
-      { name: 'Active', value: active, color: '#34d399' },
-      { name: 'Beta', value: beta, color: '#fbbf24' },
-      { name: 'Maint.', value: maintenance, color: '#fb7185' }
+      { name: 'Active', value: active, color: '#10b981' },
+      { name: 'Beta', value: beta, color: '#f59e0b' },
+      { name: 'Maint.', value: maintenance, color: '#f43f5e' }
     ];
 
     return {
@@ -51,12 +54,19 @@ export function StatsDashboard() {
     };
   }, []);
 
+  const isDark = theme === 'dark';
+  const axisColor = isDark ? '#64748b' : '#94a3b8';
+  const tooltipBg = isDark ? '#111827' : '#ffffff';
+  const tooltipBorder = isDark ? '#1f2937' : '#e2e8f0';
+  const tooltipText = isDark ? '#f1f5f9' : '#1e293b';
+  const cursorFill = isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.04)';
+
   const CustomTooltip = ({ active, payload, label }: any) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-card border border-border p-3 rounded-lg shadow-xl">
-          <p className="text-sm font-semibold text-white mb-1">{label}</p>
-          <p className="text-xs text-slate-300">
+          <p className="text-sm font-semibold text-foreground mb-1">{label}</p>
+          <p className="text-xs text-muted-foreground">
             Requests: <span className="font-mono text-primary font-bold">{payload[0].value.toLocaleString()}</span>/day
           </p>
         </div>
@@ -69,45 +79,45 @@ export function StatsDashboard() {
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 w-full">
       {/* Left Column: KPI Metrics */}
       <div className="lg:col-span-4 grid grid-cols-2 gap-4">
-        <div className="bg-card border border-border rounded-2xl p-5 hover:bg-white/[0.02] transition-colors">
+        <div className="bg-card border border-border rounded-2xl p-5 hover:bg-muted/30 transition-colors">
           <div className="flex items-center gap-3 mb-2">
             <div className="p-2 rounded-lg bg-primary/10 text-primary">
               <Server className="w-5 h-5" />
             </div>
             <h4 className="text-sm font-medium text-muted-foreground">Total APIs</h4>
           </div>
-          <p className="text-3xl font-display font-bold text-white mt-4">{stats.totalApis}</p>
+          <p className="text-3xl font-display font-bold text-foreground mt-4">{stats.totalApis}</p>
           <p className="text-xs text-muted-foreground mt-2 font-medium">Across {TEAMS.length} divisions</p>
         </div>
 
-        <div className="bg-card border border-border rounded-2xl p-5 hover:bg-white/[0.02] transition-colors">
+        <div className="bg-card border border-border rounded-2xl p-5 hover:bg-muted/30 transition-colors">
           <div className="flex items-center gap-3 mb-2">
-            <div className="p-2 rounded-lg bg-emerald-500/10 text-emerald-400">
+            <div className="p-2 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
               <Activity className="w-5 h-5" />
             </div>
             <h4 className="text-sm font-medium text-muted-foreground">Daily Traffic</h4>
           </div>
-          <p className="text-3xl font-display font-bold text-white mt-4">{(stats.totalRequests / 1000).toFixed(1)}k</p>
-          <p className="text-xs text-emerald-400 mt-2 font-medium flex items-center gap-1">
+          <p className="text-3xl font-display font-bold text-foreground mt-4">{(stats.totalRequests / 1000).toFixed(1)}k</p>
+          <p className="text-xs text-emerald-600 dark:text-emerald-400 mt-2 font-medium flex items-center gap-1">
             <Zap className="w-3 h-3" /> +12% vs last week
           </p>
         </div>
 
-        <div className="bg-card border border-border rounded-2xl p-5 hover:bg-white/[0.02] transition-colors col-span-2">
+        <div className="bg-card border border-border rounded-2xl p-5 hover:bg-muted/30 transition-colors col-span-2">
           <div className="flex items-center gap-3 mb-2">
-            <div className="p-2 rounded-lg bg-blue-500/10 text-blue-400">
+            <div className="p-2 rounded-lg bg-blue-500/10 text-blue-700 dark:text-blue-400">
               <ShieldCheck className="w-5 h-5" />
             </div>
             <h4 className="text-sm font-medium text-muted-foreground">System Health</h4>
           </div>
           <div className="flex items-end justify-between mt-4">
             <div>
-              <p className="text-3xl font-display font-bold text-white">{stats.avgUptime}%</p>
+              <p className="text-3xl font-display font-bold text-foreground">{stats.avgUptime}%</p>
               <p className="text-xs text-muted-foreground mt-1">Average Uptime</p>
             </div>
             <div className="flex flex-col gap-1.5 items-end">
               {stats.statusData.map(s => (
-                <div key={s.name} className="flex items-center gap-2 text-xs text-slate-300">
+                <div key={s.name} className="flex items-center gap-2 text-xs text-muted-foreground">
                   <span>{s.name}: {s.value}</span>
                   <div className="w-2 h-2 rounded-full" style={{ backgroundColor: s.color }} />
                 </div>
@@ -119,13 +129,13 @@ export function StatsDashboard() {
 
       {/* Middle Column: Traffic Bar Chart */}
       <div className="lg:col-span-5 bg-card border border-border rounded-2xl p-5 flex flex-col">
-        <h4 className="text-sm font-semibold text-white mb-6 uppercase tracking-wider">Traffic by Division</h4>
+        <h4 className="text-sm font-semibold text-foreground mb-6 uppercase tracking-wider">Traffic by Division</h4>
         <div className="flex-1 min-h-[200px] w-full">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={stats.teamData} margin={{ top: 0, right: 0, left: -20, bottom: 0 }}>
-              <XAxis dataKey="short" stroke="#64748b" fontSize={12} tickLine={false} axisLine={false} />
-              <YAxis stroke="#64748b" fontSize={12} tickLine={false} axisLine={false} tickFormatter={(val) => `${val/1000}k`} />
-              <Tooltip content={<CustomTooltip />} cursor={{ fill: 'rgba(255,255,255,0.05)' }} />
+              <XAxis dataKey="short" stroke={axisColor} fontSize={12} tickLine={false} axisLine={false} />
+              <YAxis stroke={axisColor} fontSize={12} tickLine={false} axisLine={false} tickFormatter={(val) => `${val/1000}k`} />
+              <Tooltip content={<CustomTooltip />} cursor={{ fill: cursorFill }} />
               <Bar dataKey="requests" radius={[4, 4, 0, 0]}>
                 {stats.teamData.map((entry, index) => (
                   <Cell key={`cell-${index}`} fill={entry.color} />
@@ -138,7 +148,7 @@ export function StatsDashboard() {
 
       {/* Right Column: Status Distribution */}
       <div className="lg:col-span-3 bg-card border border-border rounded-2xl p-5 flex flex-col">
-        <h4 className="text-sm font-semibold text-white mb-2 uppercase tracking-wider text-center">API Status</h4>
+        <h4 className="text-sm font-semibold text-foreground mb-2 uppercase tracking-wider text-center">API Status</h4>
         <div className="flex-1 min-h-[200px] w-full relative">
           <ResponsiveContainer width="100%" height="100%">
             <PieChart>
@@ -157,13 +167,13 @@ export function StatsDashboard() {
                 ))}
               </Pie>
               <Tooltip 
-                contentStyle={{ backgroundColor: '#111827', borderColor: '#1f2937', borderRadius: '8px' }}
-                itemStyle={{ color: '#fff' }}
+                contentStyle={{ backgroundColor: tooltipBg, borderColor: tooltipBorder, borderRadius: '8px' }}
+                itemStyle={{ color: tooltipText }}
               />
             </PieChart>
           </ResponsiveContainer>
           <div className="absolute inset-0 flex items-center justify-center pointer-events-none flex-col">
-            <span className="text-2xl font-bold text-white">{stats.totalApis}</span>
+            <span className="text-2xl font-bold text-foreground">{stats.totalApis}</span>
             <span className="text-[10px] text-muted-foreground uppercase tracking-widest">Total</span>
           </div>
         </div>
