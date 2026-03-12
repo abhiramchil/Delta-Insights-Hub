@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronDown, ExternalLink, Activity, Clock, Shield, Database, LayoutTemplate } from 'lucide-react';
 import { clsx, type ClassValue } from 'clsx';
 import { twMerge } from 'tailwind-merge';
-import { Team, API, APIStatus } from '@/lib/data';
+import { Team, APIStatus } from '@/lib/data';
 
 function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -11,10 +11,10 @@ function cn(...inputs: ClassValue[]) {
 
 const getStatusColor = (status: APIStatus) => {
   switch (status) {
-    case 'Active': return 'text-emerald-400 bg-emerald-400/10 border-emerald-400/20';
-    case 'Beta': return 'text-amber-400 bg-amber-400/10 border-amber-400/20';
-    case 'Maintenance': return 'text-rose-400 bg-rose-400/10 border-rose-400/20';
-    default: return 'text-slate-400 bg-slate-400/10 border-slate-400/20';
+    case 'Active': return 'text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border-emerald-500/20';
+    case 'Beta': return 'text-amber-600 dark:text-amber-400 bg-amber-500/10 border-amber-500/20';
+    case 'Maintenance': return 'text-rose-600 dark:text-rose-400 bg-rose-500/10 border-rose-500/20';
+    default: return 'text-slate-500 bg-slate-500/10 border-slate-500/20';
   }
 };
 
@@ -29,28 +29,28 @@ const getTypeIcon = (type: string) => {
 
 const getTeamColorClass = (color: string) => {
   switch (color) {
-    case 'alpha': return 'from-red-600/20 to-transparent border-red-500/20';
-    case 'bravo': return 'from-blue-600/20 to-transparent border-blue-500/20';
-    case 'delta': return 'from-purple-600/20 to-transparent border-purple-500/20';
-    default: return 'from-slate-600/20 to-transparent border-slate-500/20';
+    case 'alpha': return 'from-red-500/15 to-transparent border-red-500/25';
+    case 'bravo': return 'from-blue-500/15 to-transparent border-blue-500/25';
+    case 'delta': return 'from-purple-500/15 to-transparent border-purple-500/25';
+    default: return 'from-slate-500/15 to-transparent border-slate-500/25';
   }
 };
 
 const getTeamGlowClass = (color: string) => {
   switch (color) {
-    case 'alpha': return 'group-hover:shadow-[0_0_30px_-5px_rgba(204,0,0,0.3)]';
-    case 'bravo': return 'group-hover:shadow-[0_0_30px_-5px_rgba(0,61,165,0.3)]';
-    case 'delta': return 'group-hover:shadow-[0_0_30px_-5px_rgba(91,45,142,0.3)]';
+    case 'alpha': return 'group-hover:shadow-[0_0_30px_-5px_rgba(204,0,0,0.2)]';
+    case 'bravo': return 'group-hover:shadow-[0_0_30px_-5px_rgba(0,61,165,0.2)]';
+    case 'delta': return 'group-hover:shadow-[0_0_30px_-5px_rgba(91,45,142,0.2)]';
     default: return '';
   }
 };
 
 const getTeamTextClass = (color: string) => {
   switch (color) {
-    case 'alpha': return 'text-red-400';
-    case 'bravo': return 'text-blue-400';
-    case 'delta': return 'text-purple-400';
-    default: return 'text-white';
+    case 'alpha': return 'text-red-600 dark:text-red-400';
+    case 'bravo': return 'text-blue-700 dark:text-blue-400';
+    case 'delta': return 'text-purple-700 dark:text-purple-400';
+    default: return 'text-foreground';
   }
 };
 
@@ -78,22 +78,22 @@ export function TeamCard({ team }: TeamCardProps) {
     >
       {/* Top Gradient Mesh */}
       <div className={cn(
-        "absolute top-0 left-0 right-0 h-32 bg-gradient-to-b opacity-40 mix-blend-overlay pointer-events-none transition-opacity duration-500 group-hover:opacity-80",
-        team.color === 'alpha' ? 'from-red-600' : team.color === 'bravo' ? 'from-blue-600' : 'from-purple-600'
+        "absolute top-0 left-0 right-0 h-32 bg-gradient-to-b opacity-30 dark:opacity-40 mix-blend-multiply dark:mix-blend-overlay pointer-events-none transition-opacity duration-500 group-hover:opacity-60 dark:group-hover:opacity-80",
+        team.color === 'alpha' ? 'from-red-400 dark:from-red-600' : team.color === 'bravo' ? 'from-blue-400 dark:from-blue-600' : 'from-purple-400 dark:from-purple-600'
       )} />
 
       <div className="relative z-10 p-6 flex flex-col h-full">
         {/* Header */}
         <div className="flex justify-between items-start mb-4">
           <div>
-            <h2 className="text-2xl font-display font-bold text-white tracking-wide">
+            <h2 className="text-2xl font-display font-bold text-foreground tracking-wide">
               {team.name}
             </h2>
             <p className="text-sm text-muted-foreground mt-1.5 font-sans">
               {team.description}
             </p>
           </div>
-          <div className={cn("p-2 rounded-lg bg-white/5 border border-white/10", getTeamTextClass(team.color))}>
+          <div className={cn("p-2 rounded-lg bg-muted border border-border", getTeamTextClass(team.color))}>
             <Activity className="w-5 h-5" />
           </div>
         </div>
@@ -107,8 +107,8 @@ export function TeamCard({ team }: TeamCardProps) {
                 key={subteam.name}
                 href={subteam.url}
                 target="_blank"
-                rel="norenoopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium glass-pill text-slate-200 hover:text-white transition-all group/link"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium glass-pill text-foreground hover:text-primary transition-all group/link"
               >
                 {subteam.name}
                 <ExternalLink className="w-3 h-3 opacity-50 group-hover/link:opacity-100 transition-opacity" />
@@ -123,7 +123,7 @@ export function TeamCard({ team }: TeamCardProps) {
         <div className="flex-1">
           <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3 flex items-center gap-2">
             Managed APIs
-            <span className="bg-white/10 px-1.5 py-0.5 rounded text-[10px] text-slate-300">{team.apis.length}</span>
+            <span className="bg-muted border border-border px-1.5 py-0.5 rounded text-[10px] text-muted-foreground">{team.apis.length}</span>
           </h3>
           
           <div className="space-y-2.5">
@@ -136,8 +136,8 @@ export function TeamCard({ team }: TeamCardProps) {
                   className={cn(
                     "rounded-xl border transition-all duration-300 overflow-hidden",
                     isExpanded 
-                      ? "bg-white/[0.04] border-white/20" 
-                      : "bg-black/20 border-white/5 hover:border-white/10 hover:bg-white/[0.02]"
+                      ? "bg-muted/60 border-border" 
+                      : "bg-muted/30 border-border hover:border-border hover:bg-muted/50"
                   )}
                 >
                   <button
@@ -150,8 +150,8 @@ export function TeamCard({ team }: TeamCardProps) {
                       </div>
                       <div>
                         <div className="flex items-center gap-2">
-                          <span className="font-medium text-sm text-slate-200">{api.name}</span>
-                          <span className="text-[10px] px-1.5 py-0.5 rounded bg-white/5 text-muted-foreground font-mono">{api.version}</span>
+                          <span className="font-medium text-sm text-foreground">{api.name}</span>
+                          <span className="text-[10px] px-1.5 py-0.5 rounded bg-muted border border-border text-muted-foreground font-mono">{api.version}</span>
                         </div>
                         <div className="text-xs text-muted-foreground mt-0.5 font-mono">
                           {api.endpoint}
@@ -170,12 +170,12 @@ export function TeamCard({ team }: TeamCardProps) {
                         transition={{ duration: 0.2, ease: "easeOut" }}
                       >
                         <div className="px-3.5 pb-3.5 pt-1">
-                          <div className="grid grid-cols-2 gap-2 p-3 rounded-lg bg-black/40 border border-white/5">
+                          <div className="grid grid-cols-2 gap-2 p-3 rounded-lg bg-muted border border-border">
                             <div className="space-y-1">
                               <span className="text-[10px] uppercase tracking-wider text-muted-foreground flex items-center gap-1">
                                 <Activity className="w-3 h-3" /> Volume
                               </span>
-                              <p className="text-sm font-semibold text-slate-200">
+                              <p className="text-sm font-semibold text-foreground">
                                 {api.requestsPerDay.toLocaleString()}<span className="text-xs text-muted-foreground font-normal">/day</span>
                               </p>
                             </div>
@@ -183,7 +183,7 @@ export function TeamCard({ team }: TeamCardProps) {
                               <span className="text-[10px] uppercase tracking-wider text-muted-foreground flex items-center gap-1">
                                 <Clock className="w-3 h-3" /> Uptime
                               </span>
-                              <p className="text-sm font-semibold text-slate-200">
+                              <p className="text-sm font-semibold text-foreground">
                                 {api.uptime}%
                               </p>
                             </div>
@@ -191,12 +191,12 @@ export function TeamCard({ team }: TeamCardProps) {
                               <span className="text-[10px] uppercase tracking-wider text-muted-foreground flex items-center gap-1">
                                 <Shield className="w-3 h-3" /> Auth
                               </span>
-                              <p className="text-xs font-medium text-slate-300 bg-white/5 px-2 py-0.5 rounded inline-block">
+                              <p className="text-xs font-medium text-foreground bg-muted border border-border px-2 py-0.5 rounded inline-block">
                                 {api.authType}
                               </p>
                             </div>
                             <div className="space-y-1 mt-2">
-                              <span className="text-[10px] uppercase tracking-wider text-muted-foreground flex items-center gap-1">
+                              <span className="text-[10px] uppercase tracking-wider text-muted-foreground">
                                 Status
                               </span>
                               <p className={cn("text-xs font-medium inline-block", getStatusColor(api.status).split(' ')[0])}>
